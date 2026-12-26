@@ -14,9 +14,10 @@ export default function Home() {
 
   async function onSubmit(event) {
     event.preventDefault();
+    const form = event.currentTarget;
     setBusy(true);
     setStatus('Sending…');
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const data = Object.fromEntries(new FormData(form));
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -26,7 +27,7 @@ export default function Home() {
       const result = await res.json();
       if (!res.ok) throw new Error(result.error || 'Something went wrong.');
       setStatus(result.message);
-      event.currentTarget.reset();
+      form.reset();
     } catch (error) {
       setStatus(error.message);
     } finally {
